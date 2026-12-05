@@ -1,11 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { JsonLd, abs, breadcrumbJsonLd, orgRef, pageMeta, serviceCatalog, webPageJsonLd } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Services | Biggest Little Events Co — Reno, NV",
-  description:
-    "Event decor rentals, tables & chairs, professional DJ, bartending staffing, catering coordination and VIP Black Table Service in Reno, NV.",
-  alternates: { canonical: "/services" },
+const title = "Event Rentals, Decor, DJ & Bartending Services | Biggest Little Events Co — Reno, NV";
+const description =
+  "Event decor rentals, table & chair rentals, professional mobile DJ, bartending staffing, catering coordination and VIP Black Table Service in Reno, Sparks, Lake Tahoe and Carson City, NV.";
+
+export const metadata: Metadata = pageMeta({ title, description, path: "/services" });
+
+const servicesJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "Biggest Little Events Co services",
+  itemListElement: serviceCatalog.map((s, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    item: { "@type": "Service", name: s.name, description: s.description, url: abs(s.path), provider: orgRef, areaServed: "Reno, NV and Northern Nevada" },
+  })),
 };
 
 type Detail = {
@@ -71,6 +82,13 @@ const details: Detail[] = [
 export default function ServicesPage() {
   return (
     <>
+      <JsonLd
+        data={[
+          webPageJsonLd({ type: "CollectionPage", name: "Our Services", description, path: "/services" }),
+          breadcrumbJsonLd([{ name: "Services", path: "/services" }]),
+          servicesJsonLd,
+        ]}
+      />
       <section className="page-hero">
         <div className="shell">
           <p className="crumbs"><Link href="/">Home</Link> · Services</p>

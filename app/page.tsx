@@ -3,6 +3,7 @@ import { Icon, type IconName } from "@/components/Icons";
 import { Lookbook } from "@/components/Lookbook";
 import { ContactList } from "@/components/ContactList";
 import { EventForm } from "@/components/forms/Forms";
+import { JsonLd, faqJsonLd, webPageJsonLd } from "@/lib/seo";
 
 const occasions = ["Weddings", "Sangeets & Baraats", "Birthdays", "Elite Parties", "Corporate Galas", "Anniversaries", "Quinceañeras", "Holiday Parties", "Graduations", "Baby Showers"];
 
@@ -30,19 +31,31 @@ const steps = [
 ];
 
 const faqs = [
+  ["What does Biggest Little Events Co offer?", "We’re a Reno, Nevada event company providing event decor rentals and design, tables & chairs, professional mobile DJ services with MC, live dhol and an LED video wall, certified bartending staff, catering coordination and VIP Black Table Service — booked individually or bundled under one contract."],
+  ["Do you DJ Indian weddings, sangeets and baraats?", "Yes. Our open-format DJs blend Bollywood, Bhangra, hip-hop, Latin and Top 40, with live dhol and MC services for sangeets, baraats and multi-day weddings."],
   ["Why don’t you list prices?", "No two events are the same. Your proposal is tailored to your venue layout, guest count and creative vision — so you only pay for exactly what your event needs."],
   ["What areas do you serve?", "We’re based in Reno and serve Sparks, Lake Tahoe, Carson City and all of Northern Nevada. Our DJs also travel for destination events — just ask."],
   ["Do you provide the alcohol for bartending or VIP service?", "No. All alcohol is securely provided by the client/venue host. We provide the certified, professional hospitality staffing."],
   ["Can I book only a DJ, or only rentals?", "Absolutely. Every service is available on its own — but bundling decor, DJ and hospitality means one contract, one point of contact and one synchronized setup."],
   ["How far in advance should I book?", "For weddings and peak-season weekends, 3–6 months ahead is ideal. Weekend slots fill incredibly fast, so check your date as early as possible."],
   ["Do you handle setup and breakdown?", "Yes — delivery, setup, styling and breakdown are part of every rental and décor proposal."],
-];
+  ["How do I get a quote?", "Fill out the inquiry form on our Contact page with your date, occasion, guest count and services. You’ll receive a hand-crafted, itemized proposal within 24–48 hours."],
+] as const;
+
+const homeDescription =
+  "Premium event decor rentals, tables & chairs, professional mobile DJ services, bartending staff and VIP Black Table Service — flawlessly synchronized under one roof in Reno, NV.";
 
 const delay = (i: number) => ["", "d1", "d2", "d3"][i % 3];
 
 export default function Home() {
   return (
     <>
+      <JsonLd
+        data={[
+          webPageJsonLd({ name: "Biggest Little Events Co — Event Decor, DJ & VIP Hospitality in Reno, NV", description: homeDescription, path: "/" }),
+          faqJsonLd(faqs),
+        ]}
+      />
       <section className="hero">
         <div className="shell hero-grid">
           <div>

@@ -3,13 +3,57 @@ import { Icon, type IconName } from "@/components/Icons";
 import { Reel } from "@/components/Reel";
 import { DjForm } from "@/components/forms/Forms";
 import { site, telHref } from "@/lib/site";
+import { JsonLd, abs, breadcrumbJsonLd, faqJsonLd, orgRef, pageMeta, webPageJsonLd } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Book a DJ | DJ Weezy — Biggest Little Events Co, Reno NV",
-  description:
-    "Book DJ Weezy through Biggest Little Events Co — mobile, traveling open-format DJs, Dholi & MC for weddings, sangeets, corporate events and parties in Reno, NV and wherever your destination is.",
-  alternates: { canonical: "/dj" },
-};
+const title = "Reno Wedding & Event DJ | Book DJ Weezy — Biggest Little Events Co";
+const description =
+  "Book DJ Weezy through Biggest Little Events Co — mobile, traveling open-format DJs with MC, live dhol and an LED video wall for weddings, sangeets, baraats, corporate events and parties in Reno, Lake Tahoe and wherever your destination is.";
+
+export const metadata: Metadata = pageMeta({ title, description, path: "/dj" });
+
+const djFaqs = [
+  ["What kind of music does DJ Weezy play?", "Open format — Bollywood, Bhangra, hip-hop, R&B, Latin, EDM, Top 40 and throwbacks, blended live to read your crowd."],
+  ["Do your DJs travel outside Reno?", "Yes. Our DJs are fully mobile and travel to Lake Tahoe, California, Montana and destination events across the country."],
+  ["Can you provide live dhol and an MC?", "Yes. DJ Weezy is also a Dholi and MC, covering grand entrances, toasts, announcements, baraats and sangeets."],
+  ["Do you offer lighting and an LED video wall?", "Yes. Add an LED video wall, uplighting in your colors, moving party lights, fog and cold sparks to any DJ package."],
+  ["How do I check DJ availability?", "Send your event details through the booking form on this page. We confirm availability with a custom entertainment proposal within 24–48 hours."],
+] as const;
+
+const djJsonLd = () => [
+  webPageJsonLd({ name: "Book a DJ — DJ Weezy", description, path: "/dj" }),
+  breadcrumbJsonLd([{ name: "Book a DJ", path: "/dj" }]),
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": abs("/dj#service"),
+    name: "Mobile Wedding & Event DJ Services",
+    serviceType: "DJ, MC, live dhol, sound, lighting and LED video wall",
+    description,
+    url: abs("/dj"),
+    provider: orgRef,
+    areaServed: ["Reno, NV", "Sparks, NV", "Lake Tahoe", "Carson City, NV", "Northern Nevada", "Destination events nationwide"],
+    image: abs("/assets/img/dj-weezy-studio.jpg"),
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "DJ Packages",
+      itemListElement: packages.map((p) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: p.title, description: `${p.for}: ${p.items.join(", ")}` } })),
+    },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": abs("/dj#weezy"),
+    name: "Par “Weezy” Gosal",
+    alternateName: ["DJ Weezy", "WEEZYBEATS"],
+    jobTitle: "DJ, Dholi & MC",
+    image: abs("/assets/img/dj-weezy-studio.jpg"),
+    url: abs("/dj"),
+    worksFor: orgRef,
+    homeLocation: { "@type": "City", name: "Reno, NV" },
+    sameAs: [site.instagramDj, site.tiktok, site.soundcloudDj],
+  },
+  faqJsonLd(djFaqs),
+];
 
 const Eq = () => (
   <div className="eq" aria-hidden="true"><i /><i /><i /><i /><i /></div>
@@ -33,6 +77,7 @@ const packages = [
 export default function DjPage() {
   return (
     <>
+      <JsonLd data={djJsonLd()} />
       <section className="dj-hero">
         <video autoPlay muted loop playsInline preload="metadata" poster="/assets/img/gallery-sparks-16.jpg" aria-hidden="true">
           <source src="/assets/video/hero-loop.mp4" type="video/mp4" />
@@ -151,6 +196,20 @@ export default function DjPage() {
                 <ul>{p.items.map((it) => <li key={it}>{it}</li>)}</ul>
                 <a className={`btn${p.featured ? "" : " btn-ghost"}`} href="#book">{p.cta}</a>
               </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section light" id="dj-faq">
+        <div className="narrow">
+          <div className="section-head center">
+            <p className="eyebrow">DJ Questions</p>
+            <h2 className="reveal">Before You Book</h2>
+          </div>
+          <div className="faq">
+            {djFaqs.map(([q, a]) => (
+              <details key={q}><summary>{q}</summary><p>{a}</p></details>
             ))}
           </div>
         </div>

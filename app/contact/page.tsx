@@ -2,17 +2,23 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ContactTabs } from "@/components/ContactTabs";
 import { ContactList } from "@/components/ContactList";
+import { JsonLd, breadcrumbJsonLd, pageMeta, webPageJsonLd } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Contact & Get a Quote | Biggest Little Events Co — Reno, NV",
-  description:
-    "Check your date and request a custom proposal for event decor, tables & chairs, DJ, bartending and VIP Black Table Service in Reno, NV.",
-  alternates: { canonical: "/contact" },
-};
+const title = "Contact & Get a Quote | Biggest Little Events Co — Reno, NV";
+const description =
+  "Check your date and request a custom proposal for event decor, tables & chairs, DJ, bartending and VIP Black Table Service in Reno, NV. Replies within 24–48 hours.";
+
+export const metadata: Metadata = pageMeta({ title, description, path: "/contact" });
 
 export default function ContactPage() {
   return (
     <>
+      <JsonLd
+        data={[
+          webPageJsonLd({ type: "ContactPage", name: "Contact & Get a Quote", description, path: "/contact" }),
+          breadcrumbJsonLd([{ name: "Contact", path: "/contact" }]),
+        ]}
+      />
       <section className="page-hero">
         <div className="shell">
           <p className="crumbs"><Link href="/">Home</Link> · Contact</p>

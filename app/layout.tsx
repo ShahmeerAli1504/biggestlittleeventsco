@@ -5,6 +5,7 @@ import { Footer } from "@/components/Footer";
 import { IconSprite } from "@/components/Icons";
 import { MobileBar, RevealObserver } from "@/components/Effects";
 import { site } from "@/lib/site";
+import { JsonLd, businessJsonLd, keywords, pageMeta } from "@/lib/seo";
 import "./globals.css";
 
 const cinzel = Cinzel({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-cinzel", display: "swap" });
@@ -18,37 +19,43 @@ const cormorant = Cormorant_Garamond({
 const jost = Jost({ subsets: ["latin"], weight: ["300", "400", "500"], variable: "--font-jost", display: "swap" });
 
 const description =
-  "Premium event decor rentals, tables & chairs, professional DJ services, bartending staff and VIP Black Table Service — flawlessly synchronized under one roof in Reno, NV.";
+  "Premium event decor rentals, tables & chairs, professional mobile DJ services, bartending staff and VIP Black Table Service — flawlessly synchronized under one roof in Reno, NV.";
+
+const homeTitle = "Biggest Little Events Co | Event Decor, Tables & Chairs, DJ & VIP Hospitality — Reno, NV";
+
+const verification: Metadata["verification"] = {
+  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } : {}),
+  ...(process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION ? { other: { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION } } : {}),
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: {
-    default: "Biggest Little Events Co | Luxury Event Decor, DJ & VIP Hospitality — Reno, NV",
-    template: "%s",
+  ...pageMeta({ title: homeTitle, description, path: "/" }),
+  title: { default: homeTitle, template: "%s" },
+  applicationName: site.name,
+  keywords,
+  authors: [{ name: site.name, url: site.url }],
+  creator: site.name,
+  publisher: site.name,
+  category: "Event Services",
+  formatDetection: { telephone: true, email: true, address: false },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
   },
-  description,
   icons: { icon: "/assets/img/favicon.png", apple: "/assets/img/apple-touch-icon.png" },
-  openGraph: { type: "website", images: ["/assets/img/og-image.jpg"], description },
+  other: { "geo.region": "US-NV", "geo.placename": "Reno" },
+  verification,
 };
 
-export const viewport: Viewport = { themeColor: "#0a0908" };
-
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "EventVenue",
-  name: "Biggest Little Events Co",
-  description:
-    "Premium event decor rentals, tables & chairs, professional DJ services, bartending staffing and VIP Black Table Service in Reno, NV.",
-  address: { "@type": "PostalAddress", addressLocality: "Reno", addressRegion: "NV", addressCountry: "US" },
-  areaServed: ["Reno", "Sparks", "Lake Tahoe", "Carson City", "Northern Nevada"],
-  image: "/assets/img/logo-badge.jpg",
-};
+export const viewport: Viewport = { themeColor: "#0a0908", colorScheme: "dark" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${cinzel.variable} ${cormorant.variable} ${jost.variable}`}>
       <body>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <JsonLd data={businessJsonLd()} />
         <IconSprite />
         <a className="sr-only" href="#main">Skip to content</a>
         <Header />
